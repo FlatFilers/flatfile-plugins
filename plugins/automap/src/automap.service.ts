@@ -39,6 +39,16 @@ export class AutomapService {
     const { fileId, spaceId } = event.context
 
     try {
+      if (spaceId) {
+        const { data: space } = await api.spaces.get(spaceId)
+        if (space?.metadata?.skipAutomap === true) {
+          if (this.options.debug) {
+            logInfo('@flatfile/plugin-automap', `Skipping automap for space ${spaceId}`)
+          }
+          return
+        }
+      }
+
       const file = await this.getFileById(fileId)
 
       if (!this.isFileNameMatch(file)) {
