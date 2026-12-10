@@ -83,9 +83,7 @@ describe('all.records', () => {
       )
       expect(init.method).toBe('POST')
       expect(init.headers['x-force-hooks']).toBe('true')
-      expect(init.body).toBe(
-        JSON.stringify([{ name: { value: 'John Doe' } }])
-      )
+      expect(init.body).toBe(JSON.stringify([{ name: { value: 'John Doe' } }]))
     })
 
     it('should throw when the response is not ok', async () => {
@@ -132,9 +130,9 @@ describe('all.records', () => {
         text: async () => 'server error',
       })
 
-      await expect(
-        updateRecords('sheet_123', [])
-      ).rejects.toThrow('Updating records failed.')
+      await expect(updateRecords('sheet_123', [])).rejects.toThrow(
+        'Updating records failed.'
+      )
     })
   })
 })
