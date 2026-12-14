@@ -13,6 +13,8 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     permissions:
+      contents: write # Push release tags and the version branch
+      pull-requests: write # Open the "update versions" PR
       id-token: write # For npm OIDC
 
     steps:
