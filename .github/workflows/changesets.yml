@@ -11,6 +11,7 @@ permissions:
 jobs:
   release:
     name: Release
+    environment: npm-publish
     runs-on: ubuntu-latest
     permissions:
       contents: write # Push release tags and the version branch
